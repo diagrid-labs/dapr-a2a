@@ -1,0 +1,33 @@
+apiVersion: dapr.io/v1alpha1
+kind: Configuration
+metadata:
+  name: appconfig
+  namespace: default
+spec:
+  mtls:
+    enabled: true
+  metrics:
+    enabled: false
+  tracing:
+    samplingRate: "1"
+    zipkin:
+      endpointAddress: "http://localhost:9411/api/v2/spans"
+  logging:
+    apiLogging:
+      enabled: true
+      omitHealthChecks: true
+  accessControl:
+    defaultAction: deny
+    trustDomain: "public"
+    policies:
+      - appId: client
+        trustDomain: "public"
+        namespace: "default"
+        operations:
+          - name: /.well-known/agent-card.json
+            httpVerb: ["GET"]
+            action: allow
+          - name: /a2a/*
+            httpVerb: ["POST"]
+            action: allow
+

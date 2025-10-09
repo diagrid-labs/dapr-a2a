@@ -1,0 +1,19 @@
+apiVersion: dapr.io/v1alpha1
+kind: Resiliency
+metadata:
+  name: client-policy
+scopes:
+  - client
+spec:
+  policies:
+    retries:
+      slow-retry:
+        policy: constant
+        duration: 5s
+        maxRetries: 5
+        matching:
+          httpStatusCodes: "500-599"
+  targets:
+    apps:
+      server:
+        retry: slow-retry
