@@ -1,3 +1,6 @@
+> **Archived.** This repo is no longer maintained.
+> For current examples, see the [Dapr Agents quickstarts](https://github.com/dapr/dapr-agents/tree/main/quickstarts).
+
 # dapr-a2a
 
 Sample project for adding Dapr to A2A samples.
